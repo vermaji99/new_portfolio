@@ -3,7 +3,7 @@
 An immersive, cinematic personal portfolio built with **React + TypeScript + Three.js + GSAP**.
 It features a fully interactive 3D avatar, scroll-driven storytelling, a physics-based tech stack, and a custom cursor experience.
 
-![Portfolio Preview](https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=Modern%20dark-mode%20developer%20portfolio%20website%20hero%20section%20UI%2C%20cinematic%20premium%20web%20design%2C%20bold%20typography%2C%203D%20stylized%20character%20on%20the%20right%2C%20deep%20purple%20and%20black%20background%2C%20tech%20stack%20icons%2C%20high%20fidelity%20web%20design%20mockup&image_size=landscape_16_9)
+![Portfolio Preview](public/image.png)
 
 ---
 
