@@ -24,18 +24,24 @@
   align-items: end;
 }
 .header ul li {
-  margin-left: 0px;
+  margin-left: 0;
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
   letter-spacing: 1.5px;
   color: #ccc;
   font-weight: 700;
   cursor: pointer;
   position: relative;
+  transition: color 0.35s ease, background 0.35s ease, border-color 0.35s ease,
+    box-shadow 0.35s ease, transform 0.35s ease;
 }
 .header ul li::after {
   content: "";
   position: absolute;
-  left: 0;
-  bottom: -5px;
+  bottom: 3px;
+  left: 12px;
+  width: calc(100% - 24px);
   width: 100%;
   height: 1px;
   background: linear-gradient(
@@ -50,6 +56,18 @@
 }
 .header ul li:hover::after {
   transform: scaleX(1);
+}
+.header ul li:hover {
+  color: #fff;
+  background: linear-gradient(
+    120deg,
+    rgba(114, 230, 255, 0.1),
+    rgba(194, 164, 255, 0.12),
+    rgba(255, 114, 198, 0.1)
+  );
+  border-color: rgba(194, 164, 255, 0.26);
+  box-shadow: 0 8px 28px rgba(124, 58, 237, 0.16);
+  transform: translateY(-2px);
 }
 .navbar-connect {
   position: absolute;
@@ -104,6 +122,9 @@
   .header ul li {
     color: #eae5ec;
   }
+  .header ul li {
+    padding: 9px 13px;
+  }
   .navbar-title {
     font-size: 16px;
   }
@@ -126,5 +147,12 @@
   }
   .navbar-title {
     font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header ul li,
+  .navbar-connect {
+    transition: none;
   }
 }

@@ -21,13 +21,17 @@
   --accentColor: #c2a4ff;
   --accent-2: #7c3aed;
   --accent-3: #e9d5ff;
+  --accent-cyan: #72e6ff;
+  --accent-pink: #ff72c6;
+  --accent-amber: #ffd18a;
   --grad-accent: linear-gradient(
-    120deg,
-    var(--accent-3),
-    var(--accentColor) 50%,
-    var(--accent-2)
+    110deg,
+    var(--accent-cyan),
+    var(--accentColor) 30%,
+    var(--accent-pink) 68%,
+    var(--accent-amber)
   );
-  --glow-accent: 0 0 45px rgba(194, 164, 255, 0.42);
+  --glow-accent: 0 0 45px rgba(194, 164, 255, 0.5);
   --backgroundColor: #0b080c;
   --vh: 100vh;
   --vh: 100svh;
@@ -142,14 +146,15 @@ body {
   filter: drop-shadow(0 0 40px rgba(194, 164, 255, 0.35));
 }
 
-/* ambient animated aurora behind the whole page */
+/* colorful ambient light that stays behind the scroll content */
 .site-aurora {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0.75;
+  opacity: 0.84;
+  mix-blend-mode: screen;
 }
 .site-aurora::before,
 .site-aurora::after {
@@ -158,35 +163,85 @@ body {
   border-radius: 50%;
 }
 .site-aurora::before {
-  width: 62vw;
-  height: 62vw;
-  left: -16vw;
-  top: -22vw;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.34), transparent 66%);
-  animation: auroraA 24s ease-in-out infinite;
+  width: 76vw;
+  height: 76vw;
+  left: -20vw;
+  top: -28vw;
+  background:
+    radial-gradient(circle at 38% 42%, rgba(65, 202, 255, 0.32), transparent 58%),
+    radial-gradient(circle at 65% 62%, rgba(124, 58, 237, 0.42), transparent 86%);
+  animation: auroraA 19s ease-in-out infinite;
 }
 .site-aurora::after {
-  width: 56vw;
-  height: 56vw;
-  right: -18vw;
-  bottom: -24vw;
-  background: radial-gradient(circle, rgba(194, 164, 255, 0.26), transparent 66%);
-  animation: auroraB 30s ease-in-out infinite;
+  width: 68vw;
+  height: 68vw;
+  right: -22vw;
+  bottom: -30vw;
+  background:
+    radial-gradient(circle at 55% 42%, rgba(255, 84, 190, 0.28), transparent 58%),
+    radial-gradient(circle at 42% 58%, rgba(194, 126, 255, 0.38), transparent 88%);
+  animation: auroraB 24s ease-in-out infinite;
 }
 @keyframes auroraA {
   50% {
-    transform: translate3d(9vw, 7vh, 0) scale(1.15);
+    transform: translate3d(10vw, 8vh, 0) scale(1.12);
   }
 }
 @keyframes auroraB {
   50% {
-    transform: translate3d(-8vw, -6vh, 0) scale(1.12);
+    transform: translate3d(-9vw, -7vh, 0) scale(1.14);
   }
+}
+@keyframes spectrumFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+.landing-intro h1,
+.landing-intro h2,
+.landing-info h3,
+.landing-info-h2 > div,
+.about-me h3,
+.do-h2,
+.career-section h2,
+.career-info h3,
+.contact-section h3,
+.techstack h2,
+.navbar-title,
+.contact-box h2 > span {
+  background-size: 240% 240%;
+  animation: spectrumFlow 8s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .site-aurora::before,
-  .site-aurora::after {
+  .site-aurora::after,
+  .landing-intro h1,
+  .landing-intro h2,
+  .landing-info h3,
+  .landing-info-h2 > div,
+  .about-me h3,
+  .do-h2,
+  .career-section h2,
+  .career-info h3,
+  .contact-section h3,
+  .techstack h2,
+  .navbar-title,
+  .contact-box h2 > span {
     animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

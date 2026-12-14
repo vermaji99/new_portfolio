@@ -22,16 +22,17 @@
 .contact-flex h4 {
   font-weight: 500;
   margin: 0;
-  color: var(--accentColor);
+  color: var(--accent-cyan);
   opacity: 0.85;
+  text-shadow: 0 0 20px rgba(114, 230, 255, 0.18);
 }
 .contact-box {
   display: flex;
   flex-direction: column;
 }
 .contact-box p a:hover {
-  color: var(--accentColor);
-  text-shadow: 0 0 22px rgba(194, 164, 255, 0.5);
+  color: var(--accent-cyan);
+  text-shadow: 0 0 22px rgba(114, 230, 255, 0.5);
 }
 .contact-flex p {
   margin-top: 10px;
@@ -52,8 +53,8 @@ a.contact-social::after {
   height: 1px;
   background: linear-gradient(
     90deg,
-    var(--accent-3),
-    var(--accentColor) 55%,
+    var(--accent-cyan),
+    var(--accent-pink) 55%,
     transparent
   );
   transform: scaleX(0.2);
@@ -62,7 +63,7 @@ a.contact-social::after {
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.45s ease;
 }
 a.contact-social:hover {
-  color: var(--accent-3);
+  color: var(--accent-pink);
   transform: translateX(4px);
 }
 a.contact-social:hover::after {
@@ -167,7 +168,7 @@ a.contact-social:hover::after {
   .contact-box h4 {
     font-size: 14px;
     margin-bottom: 8px;
-    color: var(--accentColor);
+    color: var(--accent-cyan);
     text-transform: uppercase;
     letter-spacing: 1px;
   }

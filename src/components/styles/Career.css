@@ -66,6 +66,10 @@
   margin: 0;
   font-weight: 500;
   line-height: 45px;
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   transition: color 0.4s ease, text-shadow 0.4s ease;
 }
 .career-info-box:hover .career-info h3 {
@@ -90,7 +94,8 @@
   font-size: 20px;
   text-transform: capitalize;
   margin: 10px 0px;
-  color: var(--accentColor);
+  color: var(--accent-cyan);
+  text-shadow: 0 0 20px rgba(114, 230, 255, 0.18);
 }
 .career-timeline {
   position: absolute;
@@ -101,9 +106,10 @@
   height: 100%;
   background-image: linear-gradient(
     to top,
-    #aa42ff 20%,
-    var(--accentColor) 50%,
-    transparent 95%
+    var(--accent-pink) 8%,
+    var(--accentColor) 42%,
+    var(--accent-cyan) 72%,
+    transparent 98%
   );
   max-height: 0%;
 }
@@ -112,40 +118,23 @@
   bottom: 0;
   left: 50%;
   transform: translate(-50%, 50%);
-  background-color: #aa42ff;
+  background: var(--accent-cyan);
   width: 10px;
   height: 10px;
   border-radius: 50px;
-  box-shadow: 0px 0px 5px 2px #d29bff, 0px 0px 15px 8px #d097ff,
-    0px 0px 110px 20px #f2c0ff;
-  animation: timeline 0.8s linear infinite forwards;
+  box-shadow: 0 0 7px 3px var(--accent-cyan), 0 0 22px 10px #c879ff,
+    0 0 90px 24px rgba(255, 114, 198, 0.75);
+  animation: timeline 2.4s ease-in-out infinite alternate;
 }
 
 @keyframes timeline {
-  10%,
-  20%,
-  50%,
-  70%,
-  90% {
-    box-shadow: 0px 0px 5px 2px #d29bff;
-  }
-  10%,
-  30%,
-  0%,
-  100%,
-  64%,
-  80% {
-    box-shadow: 0px 0px 5px 2px #d29bff, 0px 0px 15px 5px #d097ff,
-      0px 0px 110px 20px #f2c0ff;
-  }
-}
-@keyframes timeline2 {
   0% {
-    box-shadow: 0px 0px 5px 2px #d29bff;
+    box-shadow: 0 0 7px 3px var(--accent-cyan), 0 0 20px 8px #c879ff,
+      0 0 70px 16px rgba(114, 230, 255, 0.55);
   }
   100% {
-    box-shadow: 0px 0px 5px 2px #d29bff, 0px 0px 15px 5px #d097ff,
-      0px 0px 110px 20px #f2c0ff;
+    box-shadow: 0 0 8px 4px var(--accent-pink), 0 0 24px 12px #c879ff,
+      0 0 100px 24px rgba(255, 114, 198, 0.8);
   }
 }
 @media only screen and (max-width: 1400px) {
@@ -261,5 +250,17 @@
     padding: 0;
     text-align: center;
     color: #ccc;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .career-info-box,
+  .career-info-box p,
+  .career-info h3,
+  .career-info h4 {
+    transition: none;
+  }
+  .career-dot {
+    animation: none;
   }
 }
