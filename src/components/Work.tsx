@@ -51,6 +51,20 @@ const Work = () => {
   }, []);
   const projects = [
     {
+      name: "Local Shop Management System",
+      category: "Full Stack Development",
+      tools: "React.js, Node.js, Express.js, MongoDB (User & Admin Panels)",
+      image: "/images/loc-user-panel.png",
+      link: "https://loc-e1-user-panel.onrender.com/",
+    },
+    {
+      name: "School Management System",
+      category: "Full Stack Development",
+      tools: "React.js, Vite",
+      image: "/images/school-management.png",
+      link: "https://school-frontend-q25s.onrender.com/",
+    },
+    {
       name: "Jewellery Inventory Management System",
       category: "Full Stack Development",
       tools: "MongoDB, Express.js, React.js, Node.js, Redux, Tailwind CSS",
@@ -58,11 +72,53 @@ const Work = () => {
       link: "https://invent-frontend-uv28.onrender.com/",
     },
     {
-      name: "Local Shop Management System",
-      category: "Full Stack Development",
-      tools: "React.js, Node.js, Express.js, MongoDB (User & Admin Panels)",
-      image: "/images/shop-management.png",
-      link: "https://loc-e1-user-panel.onrender.com",
+      name: "Shubham Swarn Kala Kendra",
+      category: "Frontend Development",
+      tools: "React.js, Vite",
+      image: "/images/sskk-shop.png",
+      link: "https://sskk-shop.vercel.app/",
+    },
+    {
+      name: "Dohrighat Official Website",
+      category: "Frontend Development",
+      tools: "Next.js, React.js",
+      image: "/images/dohari.png",
+      link: "https://dohari.vercel.app/",
+    },
+    {
+      name: "Vaibhav Swarn Kala Kendra",
+      category: "Frontend Development",
+      tools: "React.js, Vite",
+      image: "/images/vskk.png",
+      link: "https://vskk.vercel.app/",
+    },
+    {
+      name: "Galaxy Explorer",
+      category: "3D Web Experience",
+      tools: "Three.js, GSAP, WebGL",
+      image: "/images/galaxy-one.png",
+      link: "https://galaxy-one-zeta.vercel.app/",
+    },
+    {
+      name: "Portfolio Website",
+      category: "Frontend Development",
+      tools: "React.js, Vite, GSAP, Tailwind CSS",
+      image: "/images/portfolio-mhkl.png",
+      link: "https://new-portfolio-mhkl.vercel.app/",
+    },
+    {
+      name: "3D Sea Explorer",
+      category: "3D Web Experience",
+      tools: "Three.js, React.js, WebGL",
+      image: "/images/sea-lime.png",
+      link: "https://sea-lime-six.vercel.app/",
+    },
+    {
+      name: "TORD Fresh",
+      category: "E-Commerce Development",
+      tools: "Next.js, React.js",
+      image: "/images/tord-web.png",
+      link: "https://tord-web.onrender.com/",
     },
   ];
 
