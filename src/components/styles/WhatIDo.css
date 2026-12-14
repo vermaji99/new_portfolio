@@ -378,7 +378,6 @@
   .what-content-flex {
     justify-content: center;
   }
-}
   .what-content-active h5,
   .what-content-active .what-content-flex {
     opacity: 1;

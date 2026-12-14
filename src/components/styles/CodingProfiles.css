@@ -2,6 +2,7 @@
   --profile-accent: #bca3ff;
   position: relative;
   isolation: isolate;
+  overflow: clip;
   width: min(var(--cWidth), 1360px);
   box-sizing: border-box;
   margin: 0 auto;
@@ -458,6 +459,16 @@
 
   .coding-profile-stats strong {
     font-size: 24px;
+  }
+}
+
+@media (max-width: 430px) {
+  .coding-profile-live {
+    display: none;
+  }
+
+  .coding-profile-brand > div {
+    min-width: 0;
   }
 }
 

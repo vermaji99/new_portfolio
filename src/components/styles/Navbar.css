@@ -105,7 +105,18 @@
     font-size: 18px;
   }
   .header ul {
-    gap: 8px;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+  }
+  .header ul li {
+    padding: 4px 5px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+  }
+  .header ul li::after {
+    left: 5px;
+    width: calc(100% - 10px);
   }
 }
 
@@ -117,7 +128,7 @@
     flex-direction: row;
     align-items: center;
     font-size: 14px;
-    gap: 40px;
+    gap: clamp(12px, 3vw, 32px);
   }
   .header ul li {
     color: #eae5ec;
@@ -131,7 +142,7 @@
 }
 @media only screen and (min-width: 900px) {
   .navbar-connect {
-    display: block;
+    display: none;
   }
 }
 @media only screen and (min-width: 1200px) {
@@ -139,14 +150,26 @@
     padding: 35px 0px;
   }
   .header ul {
-    column-gap: 80px;
-    font-size: 16px;
-  }
-  .navbar-connect {
+    column-gap: clamp(36px, 5vw, 80px);
     font-size: 16px;
   }
   .navbar-title {
     font-size: 18px;
+  }
+}
+@media only screen and (min-width: 1500px) {
+  .navbar-connect {
+    position: static;
+    display: block;
+    flex: 1;
+    margin: 0 28px;
+    transform: none;
+    white-space: nowrap;
+    text-align: center;
+    font-size: 16px;
+  }
+  .header ul {
+    column-gap: clamp(48px, 5vw, 80px);
   }
 }
 
