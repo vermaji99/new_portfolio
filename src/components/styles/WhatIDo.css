@@ -9,6 +9,7 @@
   width: var(--cWidth);
   max-width: 1920px;
   margin: auto;
+  box-sizing: border-box;
   z-index: 9;
 }
 .what-box {
@@ -308,12 +309,18 @@
     padding-bottom: 50px;
   }
   .what-box-in {
-    height: 500px;
+    height: auto;
     margin-left: -50px;
+    display: flex;
   }
   .what-content {
     padding: 50px;
-    width: 500px;
+    width: min(500px, 100%);
+    height: auto;
+  }
+  .what-content-in {
+    height: auto;
+    overflow: visible;
   }
   .what-content p {
     font-size: 14px;
