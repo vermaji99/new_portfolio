@@ -8,84 +8,94 @@ gsap.registerPlugin(useGSAP);
 
 const Work = () => {
   useGSAP(() => {
-    const boxes = gsap.utils.toArray<HTMLElement>(".work-box");
-    if (boxes.length === 0) return;
+    const mm = gsap.matchMedia();
 
-    let translateX: number = 0;
+    // Large screens: pinned, vertical-scroll-driven horizontal gallery.
+    // Small/touch screens get a native horizontal swipe carousel (see Work.css)
+    // so cards never get cut off and swiping works naturally.
+    mm.add("(min-width: 1026px)", () => {
+      const boxes = gsap.utils.toArray<HTMLElement>(".work-box");
+      if (boxes.length === 0) return;
 
-    function setTranslateX() {
-      const box = document.getElementsByClassName("work-box");
-      if (box.length === 0) return;
+      let translateX: number = 0;
 
-      const container = document.querySelector(".work-container");
-      if (!container) return;
+      function setTranslateX() {
+        const box = document.getElementsByClassName("work-box");
+        if (box.length === 0) return;
 
-      const rectLeft = container.getBoundingClientRect().left;
-      const rect = box[0].getBoundingClientRect();
-      const parentWidth = box[0].parentElement!.getBoundingClientRect().width;
-      let padding: number =
-        parseInt(window.getComputedStyle(box[0]).padding) / 2;
-      translateX = rect.width * box.length - (rectLeft + parentWidth) + padding;
-    }
+        const container = document.querySelector(".work-container");
+        if (!container) return;
 
-    setTranslateX();
+        const rectLeft = container.getBoundingClientRect().left;
+        const rect = box[0].getBoundingClientRect();
+        const parentWidth = box[0].parentElement!.getBoundingClientRect().width;
+        let padding: number =
+          parseInt(window.getComputedStyle(box[0]).padding) / 2;
+        translateX = rect.width * box.length - (rectLeft + parentWidth) + padding;
+      }
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+      setTranslateX();
 
-    // horizontal scroll tween driven by the pinned ScrollTrigger
-    const scrollTween = gsap.to(".work-flex", {
-      x: () => -translateX,
-      ease: "none",
-      paused: true,
-    });
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
 
-    const pinTrigger = ScrollTrigger.create({
-      trigger: ".work-section",
-      start: "top top",
-      end: () => {
-        setTranslateX();
-        return `+=${translateX}`;
-      },
-      scrub: true,
-      pin: true,
-      id: "work",
-      invalidateOnRefresh: true,
-      animation: scrollTween,
-    });
-
-    // reveal each card as it slides in from the right (position based, so it
-    // stays in sync with the horizontal scroll instead of the whole pin length)
-    const entranceTriggers: ScrollTrigger[] = [];
-    if (!reduceMotion) {
-      boxes.forEach((box) => {
-        const tween = gsap.fromTo(
-          box,
-          { opacity: 0, y: 70, scale: 0.95 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: box,
-              containerAnimation: scrollTween,
-              start: "left 95%",
-              end: "left 45%",
-              scrub: true,
-            },
-          }
-        );
-        if (tween.scrollTrigger) entranceTriggers.push(tween.scrollTrigger);
+      // horizontal scroll tween driven by the pinned ScrollTrigger
+      const scrollTween = gsap.to(".work-flex", {
+        x: () => -translateX,
+        ease: "none",
+        paused: true,
       });
-    }
 
-    return () => {
-      entranceTriggers.forEach((trigger) => trigger.kill());
-      pinTrigger.kill();
-      scrollTween.kill();
-    };
+      const pinTrigger = ScrollTrigger.create({
+        trigger: ".work-section",
+        start: "top top",
+        end: () => {
+          setTranslateX();
+          return `+=${translateX}`;
+        },
+        scrub: true,
+        pin: true,
+        id: "work",
+        invalidateOnRefresh: true,
+        animation: scrollTween,
+      });
+
+      // reveal each card as it slides in from the right (position based, so it
+      // stays in sync with the horizontal scroll instead of the whole pin length)
+      const entranceTriggers: ScrollTrigger[] = [];
+      if (!reduceMotion) {
+        boxes.forEach((box) => {
+          const tween = gsap.fromTo(
+            box,
+            { opacity: 0, y: 70, scale: 0.95 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: box,
+                containerAnimation: scrollTween,
+                start: "left 95%",
+                end: "left 45%",
+                scrub: true,
+              },
+            }
+          );
+          if (tween.scrollTrigger) entranceTriggers.push(tween.scrollTrigger);
+        });
+      }
+
+      return () => {
+        entranceTriggers.forEach((trigger) => trigger.kill());
+        pinTrigger.kill();
+        scrollTween.kill();
+        gsap.set(".work-flex", { clearProps: "transform" });
+      };
+    });
+
+    return () => mm.revert();
   }, []);
   const projects = [
     {

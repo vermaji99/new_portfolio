@@ -389,27 +389,33 @@
 }
 @media only screen and (max-width: 1025px) {
   .work-section {
-    height: 100vh;
+    height: auto;
+    min-height: 100svh;
     width: 100%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
+    overflow: visible;
+    display: block;
+    padding-bottom: 60px;
   }
   .work-container {
-    padding: 0 20px;
+    padding: 0;
     width: 100%;
     max-width: 100%;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
     align-items: center;
+    height: auto;
   }
   .work-head {
     text-align: center;
+    padding: 0 24px;
+    width: 100%;
+    box-sizing: border-box;
   }
   .work-section h2 {
     font-size: 45px;
     text-align: center;
+    margin-top: 90px;
     margin-bottom: 30px;
     width: 100%;
     overflow: visible;
@@ -417,31 +423,55 @@
   .work-tagline {
     display: none;
   }
+
+  /* native, touch-first horizontal swipe carousel */
   .work-flex {
     flex-direction: row !important;
-    gap: 40px;
-    margin-top: 0;
-    width: max-content;
+    gap: 0;
+    margin-left: 0;
+    padding: 0 7vw;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
     transform: none;
     display: flex;
-    align-items: center;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
+  .work-flex::-webkit-scrollbar {
+    display: none;
+  }
+  .work-flex::before,
+  .work-flex::after {
+    display: none;
+  }
+
   .work-box {
-    width: 85vw;
+    flex: 0 0 86vw;
+    width: 86vw;
+    max-width: 86vw;
+    box-sizing: border-box;
     flex-direction: column !important;
-    gap: 20px;
+    gap: 22px;
     padding: 0;
     border: none;
     align-items: center;
-    border-bottom: none;
-    padding-bottom: 0;
+    justify-content: center;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
   }
   .work-box::before {
     display: none;
   }
   .work-image {
     width: 100%;
-    max-width: 400px;
+    max-width: 520px;
     height: auto;
     aspect-ratio: 16/9;
     border-radius: 15px;
@@ -460,7 +490,7 @@
   }
   .work-info {
     width: 100%;
-    max-width: 400px;
+    max-width: 520px;
     text-align: center;
   }
   .work-title {
@@ -500,13 +530,19 @@
     line-height: 1.5;
     color: #ccc;
   }
+
+  /* touch screens have no hover — keep the CTA visible and tappable */
+  .work-scrim {
+    opacity: 0.85;
+  }
   .work-cta {
     left: 50%;
     bottom: 14px;
-    transform: translate(-50%, 12px);
-  }
-  .work-image-in:hover .work-cta {
+    opacity: 1;
     transform: translate(-50%, 0);
+  }
+  .work-image-in:active {
+    transform: scale(0.98);
   }
 }
 
