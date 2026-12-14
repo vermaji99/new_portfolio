@@ -15,15 +15,16 @@
 .career-section h2 {
   font-size: 70px;
   line-height: 70px;
-  font-weight: 400;
+  font-weight: 600;
   text-align: center;
-  background: linear-gradient(0deg, #7f40ff, #ffffff);
+  background: var(--grad-accent);
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
   margin-top: 50px;
   margin-bottom: 90px;
+  filter: drop-shadow(0 0 40px rgba(194, 164, 255, 0.3));
 }
 .career-section h2 > span {
   font-family: "Geist", sans-serif;
@@ -39,12 +40,20 @@
   display: flex;
   justify-content: space-between;
   margin-bottom: 50px;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.career-info-box:hover {
+  transform: translateY(-5px);
 }
 .career-info-box p {
   width: 40%;
   font-size: 18px;
   font-weight: 300;
   margin: 0;
+  transition: color 0.4s ease;
+}
+.career-info-box:hover p {
+  color: #ddd6ff;
 }
 .career-info-in {
   display: flex;
@@ -57,6 +66,11 @@
   margin: 0;
   font-weight: 500;
   line-height: 45px;
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+.career-info-box:hover .career-info h3 {
+  color: var(--accent-3);
+  text-shadow: 0 0 30px rgba(194, 164, 255, 0.55);
 }
 
 .career-info h4 {
@@ -65,6 +79,10 @@
   letter-spacing: 0.8px;
   font-weight: 500;
   margin: 0;
+  transition: color 0.4s ease;
+}
+.career-info-box:hover .career-info h4 {
+  color: var(--accentColor);
 }
 .career-info h5 {
   font-weight: 400;

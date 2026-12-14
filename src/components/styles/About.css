@@ -22,7 +22,12 @@
   text-transform: uppercase;
   letter-spacing: 7px;
   font-weight: 400;
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: var(--accentColor);
+  filter: drop-shadow(0 0 28px rgba(194, 164, 255, 0.35));
 }
 
 .about-me p {
@@ -33,6 +38,9 @@
   margin: 0;
   word-wrap: break-word;
   color: #eee;
+}
+.about-me p::selection {
+  background: rgba(194, 164, 255, 0.3);
 }
 
 @media only screen and (min-width: 768px) {

@@ -1,8 +1,39 @@
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import "./styles/Career.css";
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 const Career = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      if (reduce) return;
+
+      gsap.fromTo(
+        ".career-container h2",
+        { autoAlpha: 0, y: 70, filter: "blur(8px)" },
+        {
+          autoAlpha: 1,
+          y: 0,
+          filter: "blur(0px)",
+          duration: 1.1,
+          ease: "power3.out",
+          scrollTrigger: { trigger: sectionRef.current, start: "top 72%" },
+        }
+      );
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <div className="career-section section-container">
+    <div className="career-section section-container" ref={sectionRef}>
       <div className="career-container">
         <h2>
           My career <span>&</span>

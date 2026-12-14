@@ -29,15 +29,18 @@ const WorkImage = (props: Props) => {
         onMouseEnter={handleMouseEnter}
         onMouseLeave={() => setIsVideo(false)}
         target="_blank"
+        rel="noreferrer"
         data-cursor={"disable"}
       >
-        {props.link && (
-          <div className="work-link">
-            <MdArrowOutward />
-          </div>
-        )}
+        <span className="work-scrim" aria-hidden="true" />
         <img src={props.image} alt={props.alt} />
         {isVideo && <video src={video} autoPlay muted playsInline loop></video>}
+        {props.link && (
+          <span className="work-cta">
+            View Live Project
+            <MdArrowOutward className="work-cta-icon" />
+          </span>
+        )}
       </a>
     </div>
   );

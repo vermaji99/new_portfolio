@@ -31,6 +31,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
 
   return (
     <div className="container-main">
+      <div className="site-aurora" aria-hidden="true" />
       <Cursor />
       <Navbar />
       <SocialIcons />

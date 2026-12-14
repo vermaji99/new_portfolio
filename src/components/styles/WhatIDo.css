@@ -30,6 +30,10 @@
   font-style: italic;
 }
 .do-h2 {
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   color: var(--accentColor);
 }
 .what-box-in {
@@ -66,6 +70,12 @@
   font-size: 35px;
   letter-spacing: 1px;
   margin: 0;
+  transition: color 0.4s ease, text-shadow 0.4s ease;
+}
+.what-noTouch:hover .what-content-in h3,
+.what-content-active .what-content-in h3 {
+  color: var(--accent-3);
+  text-shadow: 0 0 30px rgba(194, 164, 255, 0.55);
 }
 .what-content p {
   font-size: 14px;
@@ -238,6 +248,14 @@
   background-color: rgba(255, 255, 255, 0.15);
   border: 1px solid #ffffff50;
   border-radius: 30px;
+  transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.what-tags:hover {
+  background: rgba(194, 164, 255, 0.14);
+  border-color: rgba(194, 164, 255, 0.65);
+  color: var(--accent-3);
+  box-shadow: 0 0 18px rgba(194, 164, 255, 0.35);
 }
 @media only screen and (max-width: 1600px) {
   .what-box h2 {

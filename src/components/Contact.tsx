@@ -1,9 +1,57 @@
+import { useRef } from "react";
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import "./styles/Contact.css";
 
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
 const Contact = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      if (reduce) return;
+
+      gsap.fromTo(
+        ".contact-container h3",
+        { autoAlpha: 0, y: 60, filter: "blur(8px)" },
+        {
+          autoAlpha: 1,
+          y: 0,
+          filter: "blur(0px)",
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: { trigger: sectionRef.current, start: "top 80%" },
+        }
+      );
+
+      gsap.fromTo(
+        ".contact-box",
+        { autoAlpha: 0, y: 50 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.9,
+          ease: "power3.out",
+          stagger: 0.15,
+          scrollTrigger: { trigger: ".contact-flex", start: "top 85%" },
+        }
+      );
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <div className="contact-section section-container" id="contact">
+    <div
+      className="contact-section section-container"
+      id="contact"
+      ref={sectionRef}
+    >
       <div className="contact-container">
         <h3>Contact</h3>
         <div className="contact-flex">
